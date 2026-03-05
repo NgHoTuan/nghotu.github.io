@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Hoàng Tuấn | Thông tin cá nhân</title>
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: rgba(255,255,255,0.06);
+      --panel2: rgba(255,255,255,0.09);
+      --text: #e5e7eb;
+      --muted: #a7b0c0;
+      --border: rgba(255,255,255,0.12);
+      --accent: #60a5fa;
+      --accent2:#a78bfa;
+      --good:#34d399;
+      --shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background:
+        radial-gradient(1200px 500px at 15% 0%, rgba(96,165,250,0.20), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(167,139,250,0.18), transparent 55%),
+        linear-gradient(180deg, #070b14, var(--bg) 40%, #060913);
+      min-height: 100vh;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+
+    .wrap{
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+    }
+
+    /* Top nav */
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 750;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(96,165,250,0.18);
+    }
+
+.navlinks{
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  grid-auto-rows: auto;
+  gap: 8px 10px; /* row-gap col-gap */
+  justify-content: end;
+  align-content: center;
+}
+
+.navlinks a{
+  color: var(--muted);
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+    .navlinks a:hover{
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero{
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background:
+        radial-gradient(900px 260px at 20% 0%, rgba(96,165,250,0.16), transparent 65%),
+        radial-gradient(600px 260px at 90% 10%, rgba(167,139,250,0.14), transparent 60%),
+        rgba(255,255,255,0.04);
+      box-shadow: var(--shadow);
+      padding: 26px 18px;
+    }
+
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 860px){
+      .heroGrid{ grid-template-columns: 1fr; }
+    }
+
+    .badge{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      font-size: 13px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border-radius: 999px;
+      padding: 8px 10px;
+    }
+
+    .badge .live{
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--good);
+      box-shadow: 0 0 0 4px rgba(52,211,153,0.14);
+    }
+
+    h1{
+      margin: 12px 0 8px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+    .subtitle{
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 60ch;
+    }
+
+    .cta{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-weight: 650;
+      font-size: 14px;
+      cursor:pointer;
+    }
+    .btn:hover{
+      background: rgba(255,255,255,0.08);
+      text-decoration: none;
+    }
+    .btn.primary{
+      border-color: rgba(96,165,250,0.35);
+      background: linear-gradient(135deg, rgba(96,165,250,0.22), rgba(167,139,250,0.18));
+    }
+
+    /* Right hero card */
+    .miniCard{
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      padding: 14px;
+    }
+    .miniTitle{
+      margin: 0 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: var(--muted);
+    }
+    .miniList{
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+    .miniList li{ margin: 6px 0; color: var(--muted); }
+
+    /* Sections */
+    .section{
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .section h2{
+      margin: 0 0 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: var(--accent);
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px){
+      .grid3{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      padding: 14px;
+    }
+
+    .card h3{
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 860px){
+      .twoCol{ grid-template-columns: 1fr; }
+    }
+
+    .muted{ color: var(--muted); }
+    .footer{
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    code.kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <nav class="nav" aria-label="Điều hướng">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Nguyễn Hoàng Tuấn</span>
+      </div>
+      <div class="navlinks">
+        <a href="#info">Thông tin</a>
+        <a href="#education">Học tập</a>
+        <a href="#expertise">Chuyên môn</a>
+        <a href="#experience">Kinh nghiệm</a>
+        <a href="#hobbies">Sở thích</a>
+        <a href="#achievements">Thành tích</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="heroGrid">
+        <div>
+          <span class="badge"><span class="live" aria-hidden="true"></span>Thông tin cá nhân</span>
+          <h1>Nguyễn Hoàng Tuấn</h1>
+          <p class="subtitle">
+            Student of Can Tho University          </p>
+
+                 </div>
+
+        <aside class="miniCard" aria-label="Thông tin nhanh">
+          <p class="miniTitle">Tóm tắt</p>
+          <ul class="miniList">
+            <li><strong>Ngày sinh:</strong> 18/03/2007</li>
+            <li><strong>Địa chỉ:</strong> Phú Hưng Phú Quới Long Hồ Vĩnh Long</li>
+            <li><strong>Lĩnh vực chuyên môn:</strong> Công nghệ thông tin</li>
+          </ul>
+          <p class="muted" style="margin: 10px 0 0;">
+            Trạng thái: <code class="kbd">Sẵn sàng học hỏi</code>
+          </p>
+        </aside>
+      </div>
+    </header>
+
+    
+
+    <section id="education" class="section">
+      <h2>Quá trình học</h2>
+      <div class="card">
+        <h3>Đại học Cần Thơ</h3>
+        <p>
+          <span class="muted">[Thời gian: 2025 – 2030]</span><br />
+          [Ngành công nghệ thông tin CLC K51]<br />
+                 </p>
+      </div>
+      
+    </section>
+
+    <section id="expertise" class="section">
+      <h2>Lĩnh vực chuyên môn</h2>
+      <div class="grid3">
+        <div class="card">
+          <h3>Vibe Coding</h3>
+                </div>
+        <div class="card">
+          <h3>C Language</h3>
+          
+        </div>
+        <div class="card">
+          <h3>English</h3>
+          
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <h2>Kinh nghiệm</h2>
+      <div class="card">
+        <h3>Học tại Đại học Cần Thơ</h3>
+        <p>
+          <span class="muted">Thời gian: 2025-2030</span><br />
+                  </p>
+      </div>
+         </section>
+
+    <section id="hobbies" class="section">
+      <h2>Sở thích</h2>
+      <div class="twoCol">
+        <div class="card">
+          <h3>Sở thích cá nhân</h3>
+          <p>
+            • Coding<br />
+            • Gaming<br />
+            • Music
+          </p>
+        </div>
+       
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <h2>Các thành tích cá nhân</h2>
+      <div class="card">
+        <h3>Chứng chỉ tiếng Anh</h3>
+        <p>
+        IELTS BAND 7.0        </p>
+      </div>
+          </section>
+
+    <div class="footer">
+      Cập nhật lần cuối: <strong>2026-03-03</strong>
+    </div>
+  </div>
+</body>
+</html>
